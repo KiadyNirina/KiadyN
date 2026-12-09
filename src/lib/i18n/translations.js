@@ -408,6 +408,19 @@ export const translations = {
                 sendError: "Une erreur est survenue lors de l'envoi.",
                 transmitError: "Échec de la transmission. Veuillez réessayer."
             }
+        },
+        footer: {
+            indexTitle: "Index",
+            socialTitle: "Social",
+            sayHelloTitle: "Dites Bonjour",
+            navLinks: {
+                about: "À Propos",
+                services: "Services",
+                projects: "Projets",
+                skills: "Compétences",
+                experiences: "Expériences"
+            },
+            rights: "© {year} Tous droits réservés"
         }
     },
     en: {
@@ -819,6 +832,19 @@ export const translations = {
                 sendError: "An error occurred while sending.",
                 transmitError: "Transmission failed. Please try again."
             }
+        },
+        footer: {
+            indexTitle: "Index",
+            socialTitle: "Social",
+            sayHelloTitle: "Say Hello",
+            navLinks: {
+                about: "About",
+                services: "Services",
+                projects: "Projects",
+                skills: "Skills",
+                experiences: "Experience"
+            },
+            rights: "© {year} All rights reserved"
         }
     }
 };
