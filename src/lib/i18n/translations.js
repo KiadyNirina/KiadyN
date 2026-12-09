@@ -111,6 +111,52 @@ export const translations = {
                     features: ["Garantie uptime", "Backups", "Support Prioritaire"]
                 }
             }
+        },
+        stack: {
+            title: "Stack",
+            subtitle: "Technique & Outils",
+            categories: {
+                frontend: {
+                    title: "Frontend",
+                    subLangs: "Langages",
+                    subFrameworks: "Frameworks"
+                },
+                backend: {
+                    title: "Backend",
+                    subLangs: "Langages",
+                    subFrameworks: "Frameworks & APIs"
+                },
+                cms: {
+                    title: "CMS & E-commerce",
+                    subPlatforms: "Plateformes"
+                },
+                databases: {
+                    title: "Bases de Données",
+                    subDbms: "SGBD",
+                    subSearch: "Recherche"
+                },
+                devops: {
+                    title: "DevOps & Cloud",
+                    subDeploy: "Déploiement"
+                },
+                tools: {
+                    title: "Outils",
+                    subDev: "Dev & Productivité",
+                    subDesign: "Design"
+                },
+                analytics: {
+                    title: "Analytics",
+                    subAnalytics: "Analytics",
+                    subSeo: "SEO & Performance"
+                },
+                methodologies: {
+                    title: "Méthodologies",
+                    subMethods: "Méthodologies"
+                }
+            },
+            skills: {
+                technicalSeo: "SEO Technique"
+            }
         }
     },
     en: {
@@ -224,6 +270,52 @@ export const translations = {
                     description: "Proactive monitoring and continuous optimization of your assets.",
                     features: ["Uptime Guarantee", "Backups", "Priority Support"]
                 }
+            }
+        },
+        stack: {
+            title: "Stack",
+            subtitle: "Technical & Tools",
+            categories: {
+                frontend: {
+                    title: "Frontend",
+                    subLangs: "Languages",
+                    subFrameworks: "Frameworks"
+                },
+                backend: {
+                    title: "Backend",
+                    subLangs: "Languages",
+                    subFrameworks: "Frameworks & APIs"
+                },
+                cms: {
+                    title: "CMS & E-commerce",
+                    subPlatforms: "Platforms"
+                },
+                databases: {
+                    title: "Databases",
+                    subDbms: "DBMS",
+                    subSearch: "Search"
+                },
+                devops: {
+                    title: "DevOps & Cloud",
+                    subDeploy: "Deployment"
+                },
+                tools: {
+                    title: "Tools",
+                    subDev: "Dev & Productivity",
+                    subDesign: "Design"
+                },
+                analytics: {
+                    title: "Analytics",
+                    subAnalytics: "Analytics",
+                    subSeo: "SEO & Performance"
+                },
+                methodologies: {
+                    title: "Methodologies",
+                    subMethods: "Methodologies"
+                }
+            },
+            skills: {
+                technicalSeo: "Technical SEO"
             }
         }
     }
