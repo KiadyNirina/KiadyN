@@ -14,6 +14,15 @@ export const translations = {
             keywords: "KiadyNirina, développeur full-stack, développeur web Madagascar, Svelte, Vue.js, PHP, Python, Laravel, Django, PostgreSQL, freelance",
             ogTitle: "KiadyNirina - Développeur Full-Stack à Madagascar",
             ogDescription: "Développeur Full-Stack basé à Madagascar, spécialisé en Svelte, Vue.js, PHP, Python, Laravel et Django."
+        },
+        hero: {
+            status: "Ouvert aux projets — 2024",
+            role: "Architecte",
+            rolePrefix: "Full-Stack",
+            techStack: ["Applications Web", "SaaS", "Plateformes", "Produits Digitaux"],
+            ctaProjects: "Voir les travaux",
+            ctaContact: "Contact",
+            scrollDown: "Défiler"
         }
     },
     en: {
@@ -31,6 +40,15 @@ export const translations = {
             keywords: "KiadyNirina, full-stack developer, web developer Madagascar, Svelte, Vue.js, PHP, Python, Laravel, Django, PostgreSQL, freelance",
             ogTitle: "KiadyNirina - Full-Stack Developer in Madagascar",
             ogDescription: "Full-Stack Developer based in Madagascar, specialized in Svelte, Vue.js, PHP, Python, Laravel and Django."
+        },
+        hero: {
+            status: "Open for projects — 2024",
+            role: "Architect",
+            rolePrefix: "Full-Stack",
+            techStack: ["Web Apps", "SaaS", "Platforms", "Digital Products"],
+            ctaProjects: "View work",
+            ctaContact: "Contact",
+            scrollDown: "Scroll Down"
         }
     }
 };

@@ -1,13 +1,15 @@
 <script>
     import Icon from '@iconify/svelte';
     import { onMount } from 'svelte';
+    import { t } from "$lib/i18n/store.js";
 
     let mounted = false;
     onMount(() => {
         mounted = true;
     });
 
-    const techStack = ['Web Apps', 'SaaS', 'Platforms', 'Digital Products'];
+    $: hero = $t.hero;
+
     const socials = [
         { icon: 'ph:github-logo-thin', href: 'https://github.com/KiadyNirina' },
         { icon: 'ph:linkedin-logo-thin', href: 'https://www.linkedin.com/in/kiady-nirina-rambeloson-5216592a9/' },
@@ -31,7 +33,7 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
                 </span>
-                <span class="text-[10px] uppercase tracking-[0.3em] font-bold">Open for projects — 2024</span>
+                <span class="text-[10px] uppercase tracking-[0.3em] font-bold">{hero.status}</span>
             </div>
         </div>
 
@@ -64,7 +66,7 @@
                     </h1>
                     <div class="flex flex-col gap-2">
                         <p class="text-xl md:text-2xl font-light text-gray-500 dark:text-gray-400 uppercase tracking-widest">
-                            Full-Stack <span class="text-black dark:text-white font-black">Architect</span>
+                            {hero.rolePrefix} <span class="text-black dark:text-white font-black">{hero.role}</span>
                         </p>
                         <div class="h-1 w-20 bg-black dark:bg-white"></div>
                     </div>
@@ -75,7 +77,7 @@
         <!-- Tech Bar -->
         <div class="w-full max-w-4xl border-y border-black/50 dark:border-white/50 py-8 mb-16">
             <div class="flex flex-wrap justify-between items-center gap-8 px-4">
-                {#each techStack as tech}
+                {#each hero.techStack as tech}
                     <div class="group flex items-center gap-4 cursor-default">
                         <span class="text-[10px] font-mono text-gray-900 dark:text-gray-200">✦</span>
                         <span class="text-xs font-bold uppercase tracking-widest text-gray-900 dark:text-gray-300 group-hover:text-black dark:group-hover:text-white transition-colors">{tech}</span>
@@ -87,10 +89,10 @@
         <!-- Call to Actions -->
         <div class="flex flex-col sm:flex-row gap-0 border border-black dark:border-white">
             <a href="#projects" class="px-12 py-6 bg-black dark:bg-white text-white dark:text-black font-black uppercase text-xs tracking-[0.3em] hover:bg-gray-800 dark:hover:bg-gray-200 transition-colors text-center">
-                Voir les travaux
+                {hero.ctaProjects}
             </a>
             <a href="#contact" class="px-12 py-6 bg-white dark:bg-gray-950 text-black dark:text-white font-black uppercase text-xs tracking-[0.3em] hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black transition-all text-center border-t sm:border-t-0 sm:border-l border-black dark:border-white">
-                Contact
+                {hero.ctaContact}
             </a>
         </div>
 
@@ -105,7 +107,7 @@
 
         <!-- Scroll Indicator -->
         <div class="absolute bottom-12 right-12 hidden md:flex items-center gap-4 rotate-90 origin-right">
-            <span class="text-[10px] uppercase tracking-[0.5em] font-bold text-gray-400">Scroll Down</span>
+            <span class="text-[10px] uppercase tracking-[0.5em] font-bold text-gray-400">{hero.scrollDown}</span>
             <div class="w-12 h-px bg-gray-400"></div>
         </div>
     </div>
