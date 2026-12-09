@@ -255,6 +255,15 @@ export const translations = {
                 freelance: "Freelance",
                 personal: "Perso"
             },
+            filtersStatus: {
+                all: "Tous",
+                online: "En ligne",
+                inProgress: "En cours"
+            },
+            filterStatusLabel: "Statut",
+            allProjectsTitle: "Tous les Projets",
+            emptyFilters: "Aucun projet ne correspond à ces filtres.",
+            resetFilters: "Réinitialiser les filtres",
             status: {
                 online: "En ligne",
                 inProgress: "En cours"
@@ -319,6 +328,45 @@ export const translations = {
                         "Recherche et découverte des établissements scolaires",
                         "Accès adapté aux différents profils d'utilisateurs",
                         "Gestion sécurisée des comptes et des accès"
+                    ]
+                },
+                bookly: {
+                    type: "Projet personnel",
+                    description: "Une plateforme permettant aux utilisateurs de lire des livres en streaming, de partager leurs propres œuvres (romans, poèmes, nouvelles) et de découvrir les créations d'autres passionnés.",
+                    details: "La plateforme utilise une architecture SPA + API avec Vue.js pour le frontend et Laravel pour le backend. L'authentification se fait via Sanctum et les livres sont stockés localement ou sur le cloud, avec un système de lecture en streaming paginée. La base de données (MySQL) gère les œuvres, auteurs, interactions (notes, favoris, commentaires) et la plateforme intègre un moteur de recherche ainsi qu'un module de recommandation basé sur les catégories.",
+                    functionalities: [
+                        "Lecture progressive haute performance",
+                        "Gestion de profil créateur avancée",
+                        "Moteur de recherche plein texte"
+                    ]
+                },
+                cookup: {
+                    type: "Projet personnel",
+                    description: "Intelligence culinaire : suggérez, filtrez et exportez vos recettes préférées en un clic.",
+                    details: "Application de suggestion de recettes de cuisine avec fonctionnalités de filtrage avancée. Utilise SvelteKit pour le front-end et l'API Spoonacular pour les données.",
+                    functionalities: [
+                        "Suggestions de recettes basées sur les préférences",
+                        "Affichage des recettes avec détails et images",
+                        "Export de recettes en PDF",
+                        "Partage de recettes via un lien et vers les réseaux sociaux",
+                        "Multi-langue (français, anglais)",
+                        "Mode sombre et clair"
+                    ]
+                },
+                realtalk: {
+                    type: "Projet personnel",
+                    description: "Plateforme de chat en temps réel avec notifications et gestion des utilisateurs.",
+                    details: "Application de chat en temps réel avec notifications instantanées et gestion des utilisateurs. Utilise Svelte pour le front-end et Laravel pour le back-end."
+                },
+                datalens: {
+                    type: "Projet personnel",
+                    description: "Application de visualisation et d'analyse de données.",
+                    details: "Application de visualisation et d'analyse de données. Utilise Python pour le traitement des données et la génération de graphiques interactifs.",
+                    functionalities: [
+                        "Chargement de données depuis des fichiers CSV ou JSON",
+                        "Graphiques interactifs avec Plotly",
+                        "Export de graphiques en images",
+                        "Tableaux de données avec pagination et tri"
                     ]
                 }
             }
@@ -580,6 +628,15 @@ export const translations = {
                 freelance: "Freelance",
                 personal: "Personal"
             },
+            filtersStatus: {
+                all: "All",
+                online: "Live",
+                inProgress: "In progress"
+            },
+            filterStatusLabel: "Status",
+            allProjectsTitle: "All Projects",
+            emptyFilters: "No project matches these filters.",
+            resetFilters: "Reset filters",
             status: {
                 online: "Live",
                 inProgress: "In progress"
@@ -644,6 +701,45 @@ export const translations = {
                         "Search and discover schools",
                         "Access tailored to different user profiles",
                         "Secure account and access management"
+                    ]
+                },
+                bookly: {
+                    type: "Personal project",
+                    description: "A platform letting users stream books, share their own works (novels, poems, short stories) and discover creations from other enthusiasts.",
+                    details: "The platform uses a SPA + API architecture with Vue.js for the frontend and Laravel for the backend. Authentication is handled via Sanctum, and books are stored locally or on the cloud with a paginated streaming reading system. The MySQL database manages works, authors and interactions (ratings, favorites, comments), and the platform includes a search engine and a category-based recommendation module.",
+                    functionalities: [
+                        "High-performance progressive reading",
+                        "Advanced creator profile management",
+                        "Full-text search engine"
+                    ]
+                },
+                cookup: {
+                    type: "Personal project",
+                    description: "Culinary intelligence: suggest, filter and export your favorite recipes in one click.",
+                    details: "Recipe suggestion app with advanced filtering features. Built with SvelteKit for the frontend and the Spoonacular API for the data.",
+                    functionalities: [
+                        "Recipe suggestions based on preferences",
+                        "Recipe display with details and images",
+                        "Export recipes to PDF",
+                        "Share recipes via link and social networks",
+                        "Multi-language (French, English)",
+                        "Dark and light mode"
+                    ]
+                },
+                realtalk: {
+                    type: "Personal project",
+                    description: "Real-time chat platform with notifications and user management.",
+                    details: "Real-time chat application with instant notifications and user management. Built with Svelte for the frontend and Laravel for the backend."
+                },
+                datalens: {
+                    type: "Personal project",
+                    description: "Data visualization and analysis application.",
+                    details: "Data visualization and analysis application. Uses Python for data processing and interactive chart generation.",
+                    functionalities: [
+                        "Load data from CSV or JSON files",
+                        "Interactive charts with Plotly",
+                        "Export charts as images",
+                        "Data tables with pagination and sorting"
                     ]
                 }
             }
