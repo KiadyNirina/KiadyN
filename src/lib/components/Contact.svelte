@@ -1,6 +1,10 @@
 <script>
-  import { fade, slide } from 'svelte/transition';
+  import { fade } from 'svelte/transition';
   import Icon from '@iconify/svelte';
+  import { t } from "$lib/i18n/store.js";
+
+  $: cT = $t.contact;
+  $: formT = cT.form;
 
   let name = '';
   let email = '';
@@ -28,11 +32,11 @@
       try {
         data = await res.json();
       } catch (err) {
-        data = { error: 'Réponse invalide du serveur.' };
+        data = { error: formT.invalidResponse };
       }
 
       if (res.ok) {
-        success = data.success || 'Message envoyé avec succès ✅';
+        success = data.success || formT.successDefault;
         setTimeout(() => {
           name = '';
           email = '';
@@ -42,11 +46,11 @@
 
         setTimeout(() => (success = ''), 3500);
       } else {
-        error = data.error || 'Une erreur est survenue lors de l\'envoi.';
+        error = data.error || formT.sendError;
         setTimeout(() => (error = ''), 3500);
       }
     } catch (err) {
-      error = 'Échec de la transmission. Veuillez réessayer.';
+      error = formT.transmitError;
       setTimeout(() => (error = ''), 5000);
     } finally {
       loading = false;
@@ -60,14 +64,14 @@
         <!-- Header Brutaliste -->
         <div class="mb-24 flex flex-col md:flex-row justify-between items-end gap-6">
             <div class="max-w-2xl">
-                <h2 class="text-xs font-black uppercase tracking-[0.5em] text-gray-800 dark:text-gray-200 mb-6">Contact</h2>
+                <h2 class="text-xs font-black uppercase tracking-[0.5em] text-gray-800 dark:text-gray-200 mb-6">{cT.eyebrow}</h2>
                 <h3 class="text-6xl md:text-8xl font-black text-black dark:text-white tracking-tighter leading-none uppercase">
-                    Get in <span class="text-gray-400 dark:text-gray-600">Touch</span>
+                    {cT.titleLine1} <span class="text-gray-400 dark:text-gray-600">{cT.titleLine2}</span>
                 </h3>
             </div>
             <div class="text-right hidden md:block">
                 <p class="text-[10px] font-mono text-gray-800 dark:text-white uppercase tracking-widest leading-relaxed">
-                    Available for freelance & <br/> Full-time opportunities
+                    {cT.availability} <br/> {cT.availabilitySub}
                 </p>
             </div>
         </div>
@@ -77,25 +81,25 @@
             <!-- Coordonnées Gauche (4 cols) -->
             <div class="lg:col-span-4 space-y-12">
                 <div>
-                    <h4 class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-300 mb-6">Canaux directs</h4>
+                    <h4 class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-300 mb-6">{cT.channelsTitle}</h4>
                     <div class="space-y-2">
                         <a href="mailto:kiady142ram@gmail.com" class="group block">
-                            <span class="text-[10px] font-mono text-gray-600 dark:text-gray-300 block mb-1">Email</span>
+                            <span class="text-[10px] font-mono text-gray-600 dark:text-gray-300 block mb-1">{cT.emailLabel}</span>
                             <span class="text-xl font-bold text-black dark:text-white group-hover:underline decoration-1 underline-offset-8 transition-all">
                                 kiady142ram@gmail.com
                             </span>
                         </a>
                         <div class="group block">
-                            <span class="text-[10px] font-mono text-gray-600 dark:text-gray-300 block mb-1">Localisation</span>
+                            <span class="text-[10px] font-mono text-gray-600 dark:text-gray-300 block mb-1">{cT.locationLabel}</span>
                             <span class="text-xl font-bold text-black dark:text-white">
-                                Antananarivo, Madagascar
+                                {cT.location}
                             </span>
                         </div>
                     </div>
                 </div>
 
                 <div>
-                    <h4 class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-300 mb-6">Réseaux Sociaux</h4>
+                    <h4 class="text-[10px] font-black uppercase tracking-widest text-gray-600 dark:text-gray-300 mb-6">{cT.socialsTitle}</h4>
                     <div class="flex flex-wrap gap-4">
                         {#each [
                             { name: 'Github', icon: 'ph:github-logo-thin', href: 'https://github.com/KiadyNirina' },
@@ -104,7 +108,7 @@
                         ] as social}
                             <a 
                                 href={social.href} 
-                                class="text-black dark:dark:text-white hover:scale-120 transition-all group"
+                                class="text-black dark:text-white hover:scale-120 transition-all group"
                                 aria-label={social.name}
                                 target="_blank"
                             >
@@ -116,7 +120,7 @@
 
                 <div class="p-8 bg-gray-200 dark:bg-gray-900 border border-black/5 dark:border-white/5">
                     <p class="text-xs text-gray-800 dark:text-gray-200 leading-relaxed font-mono">
-                        "Ouvert à toute nouvelle collaboration, opportunité ou idée autour de la tech. Si vous pensez qu'on pourrait construire quelque chose ensemble, ma porte est ouverte."
+                        {cT.quote}
                     </p>
                 </div>
             </div>
@@ -127,31 +131,31 @@
                     <div class="p-12 bg-black text-white dark:bg-white dark:text-black text-center mb-8" transition:fade>
                         <Icon icon="ph:check-circle-thin" class="w-16 h-16 mx-auto mb-4" />
                         <h4 class="text-2xl font-black uppercase tracking-tighter mb-2">{success}</h4>
-                        <p class="text-xs font-mono opacity-60">ID Transaction: {Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
+                        <p class="text-xs font-mono opacity-60">{formT.transactionId}: {Math.random().toString(36).substr(2, 9).toUpperCase()}</p>
                     </div>
                 {:else}
                     <form on:submit={handleSubmit} class="space-y-0">
                         <div class="grid md:grid-cols-2">
                             <!-- Nom -->
                             <div class="border-b border-t border-l border-black/40 dark:border-white/40 p-6 group focus-within:bg-gray-50 dark:focus-within:bg-white/5 transition-colors">
-                                <label for="name" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">01. Votre Nom</label>
+                                <label for="name" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">{formT.nameLabel}</label>
                                 <input 
                                     type="text" 
                                     id="name" 
                                     bind:value={name}
-                                    placeholder="John Doe"
+                                    placeholder={formT.namePlaceholder}
                                     class="w-full bg-transparent border-none p-0 text-xl font-bold text-black dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-800 focus:ring-0"
                                     required
                                 />
                             </div>
                             <!-- Email -->
                             <div class="border-b border-t border-l border-r border-black/40 dark:border-white/40 p-6 group focus-within:bg-gray-50 dark:focus-within:bg-white/5 transition-colors">
-                                <label for="email" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">02. Votre Email</label>
+                                <label for="email" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">{formT.emailLabel}</label>
                                 <input 
                                     type="email" 
                                     id="email" 
                                     bind:value={email}
-                                    placeholder="john@example.com"
+                                    placeholder={formT.emailPlaceholder}
                                     class="w-full bg-transparent border-none p-0 text-xl font-bold text-black dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-800 focus:ring-0"
                                     required
                                 />
@@ -160,24 +164,24 @@
 
                         <!-- Sujet -->
                         <div class="border-b border-l border-r border-black/40 dark:border-white/40 p-6 group focus-within:bg-gray-50 dark:focus-within:bg-white/5 transition-colors">
-                            <label for="subject" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">03. Sujet du projet</label>
+                            <label for="subject" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">{formT.subjectLabel}</label>
                             <input 
                                 type="text" 
                                 id="subject" 
                                 bind:value={subject}
-                                placeholder="Développement Web / Consultant..."
+                                placeholder={formT.subjectPlaceholder}
                                 class="w-full bg-transparent border-none p-0 text-xl font-bold text-black dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-800 focus:ring-0"
                             />
                         </div>
 
                         <!-- Message -->
                         <div class="border-b border-l border-r border-black/40 dark:border-white/40 p-6 group focus-within:bg-gray-50 dark:focus-within:bg-white/5 transition-colors">
-                            <label for="message" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">04. Votre Message</label>
+                            <label for="message" class="block text-[10px] font-black uppercase tracking-widest text-gray-800 dark:text-gray-200 mb-2">{formT.messageLabel}</label>
                             <textarea 
                                 id="message" 
                                 rows="6"
                                 bind:value={message}
-                                placeholder="Dites-m'en plus sur vos besoins..."
+                                placeholder={formT.messagePlaceholder}
                                 class="w-full bg-transparent border-none p-0 text-xl font-bold text-black dark:text-white placeholder:text-gray-300 dark:placeholder:text-gray-800 focus:ring-0 resize-none"
                                 required
                             ></textarea>
@@ -191,9 +195,9 @@
                         >
                             {#if loading}
                                 <Icon icon="ph:spinner-gap-bold" class="animate-spin w-6 h-6" />
-                                Cryptage en cours...
+                                {formT.loading}
                             {:else}
-                                Envoyer la demande
+                                {formT.submit}
                                 <Icon icon="ph:arrow-right-thin" class="w-8 h-8 group-hover:translate-x-4 transition-transform" />
                             {/if}
                         </button>

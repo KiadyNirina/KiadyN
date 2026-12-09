@@ -1,6 +1,8 @@
 <script>
 	import Icon from "@iconify/svelte";
-	import { fade, slide } from 'svelte/transition';
+	import { t } from "$lib/i18n/store.js";
+
+	$: about = $t.about;
 
 	const skills = {
 		languages: [
@@ -40,14 +42,14 @@
 							<!-- Vertical Label -->
 							<div class="absolute bottom-10 -left-2 origin-bottom-left -rotate-90">
 								<span class="text-[10px] uppercase tracking-[0.5em] font-black text-white mix-blend-difference">
-									Madagascar — 2024
+									{about.location}
 								</span>
 							</div>
 						</div>
 					</div>
 
 					<div class="mt-12 space-y-2">
-						<h2 class="text-xs font-black uppercase tracking-[0.4em] text-gray-600 dark:text-gray-400">Fondateur & Dev</h2>
+						<h2 class="text-xs font-black uppercase tracking-[0.4em] text-gray-600 dark:text-gray-400">{about.roleLabel}</h2>
 						<p class="text-2xl font-bold text-black dark:text-white uppercase tracking-tighter italic">Kiady Nirina</p>
 					</div>
 				</div>
@@ -57,38 +59,28 @@
 			<div class="lg:col-span-7 flex flex-col">
 				<div class="mb-16">
 					<h3 class="text-5xl md:text-7xl font-black text-black dark:text-white leading-[0.9] tracking-tighter mb-10">
-						BUILDING <br/>
+						{about.titleLine1} <br/>
 						<span class="text-gray-900 dark:text-gray-200 italic font-thin border-b-2 border-black dark:border-white pb-2">
-							DIGITAL FUTURES
+							{about.titleLine2}
 						</span>
 					</h3>
 					
 					<div class="space-y-8 text-sm text-black dark:text-white font-light leading-relaxed max-w-2xl">
 						<p>
-							Jeune développeur <span class="text-black dark:text-white font-bold">Full-Stack malgache</span>,
-							fondateur de
-							<a 
+							{about.story.p1Before}<span class="text-black dark:text-white font-bold">{about.story.p1Bold}</span>{about.story.p1Middle}<a 
 								href="https://kleonix.netlify.app/" 
 								target="_blank" 
 								rel="noopener noreferrer"
 								class="text-black dark:text-white font-bold hover:opacity-70 transition-opacity"
-							>
-								Kleonix
-							</a>,
-							une agence digitale spécialisée dans la conception de plateformes web, d'applications métiers et de solutions numériques sur mesure.
+							>Kleonix</a>{about.story.p1After}
 						</p>
 
 						<p>
-							Spécialisé dans le développement de produits numériques et d'<span class="italic">applications SaaS</span>,
-							l'approche repose sur la conception d'architectures scalables, l'optimisation des performances,
-							l'expérience utilisateur et l'intégration de technologies modernes du web.
+							{about.story.p2Before}<span class="italic">{about.story.p2Italic}</span>{about.story.p2After}
 						</p>
 
 						<p>
-							Avec <span class="text-black dark:text-white font-bold">3 ans d'expérience</span> en développement web
-							et actuellement en <span class="text-black dark:text-white italic font-bold">Master 2 Informatique — parcours BDGL</span>,
-							les solutions développées s'appuient sur des pratiques
-							des architectures maintenables et une vision orientée produit.
+							{about.story.p3Before}<span class="text-black dark:text-white font-bold">{about.story.p3Bold}</span>{about.story.p3Middle}<span class="text-black dark:text-white italic font-bold">{about.story.p3Italic}</span>{about.story.p3After}
 						</p>
 					</div>
 				</div>
@@ -98,7 +90,7 @@
 					{#each Object.entries(skills) as [category, list]}
 						<div class="space-y-6">
 							<h4 class="text-xs font-black uppercase tracking-[0.3em] text-gray-700 dark:text-gray-400 flex items-center gap-4">
-								{category} <span class="h-px flex-1 bg-gray-400 dark:bg-gray-800"></span>
+								{about.skillsCategories[category] ?? category} <span class="h-px flex-1 bg-gray-400 dark:bg-gray-800"></span>
 							</h4>
 							<ul class="space-y-3">
 								{#each list as skill}
@@ -119,15 +111,15 @@
 				<div class="mt-auto group relative p-10 bg-black dark:bg-white overflow-hidden">
 					<!-- Moving Background Text -->
 					<div class="absolute inset-0 flex items-center opacity-5 pointer-events-none overflow-hidden whitespace-nowrap">
-						<span class="text-8xl font-black text-white dark:text-black animate-marquee">COLLABORONS • COLLABORONS • </span>
+						<span class="text-8xl font-black text-white dark:text-black animate-marquee">{about.cta.marquee}</span>
 					</div>
 
 					<div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-8">
 						<p class="text-lg font-bold text-white dark:text-black tracking-tight text-center md:text-left">
-							Besoin d'une architecture <br/> sans compromis ?
+							{about.cta.titleLine1} <br/> {about.cta.titleLine2}
 						</p>
 						<button class="px-10 py-4 bg-white dark:bg-black text-black dark:text-white font-black uppercase text-xs tracking-widest hover:invert transition-all duration-300 shadow-2xl">
-							Démarrer un projet
+							{about.cta.button}
 						</button>
 					</div>
 				</div>

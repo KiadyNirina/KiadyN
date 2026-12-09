@@ -3,21 +3,15 @@
     import { fade } from "svelte/transition";
     import ThemeToggle from "../ThemeToggle.svelte";
     import Icon from "@iconify/svelte";
+    import { lang, t, toggleLang } from "$lib/i18n/store.js";
 
     let isMenuOpen = false;
     let activeSection = "hero";
     let isScrolled = false;
 
     const sections = ["hero", "about", "services", "skills", "experiences", "projects", "contact"];
-    
-    const sectionLabels = {
-        about: "À Propos",
-        services: "Services",
-        skills: "Compétences",
-        experiences: "Expériences",
-        projects: "Projets",
-        contact: "Contact"
-    };
+
+    $: sectionLabels = $t.nav;
 
     function toggleMenu() {
         isMenuOpen = !isMenuOpen;
@@ -44,9 +38,9 @@
             if (el) observer.observe(el);
         });
 
-        window.addEventListener('scroll', handleScroll);
+        window.addEventListener("scroll", handleScroll);
         return () => {
-            window.removeEventListener('scroll', handleScroll);
+            window.removeEventListener("scroll", handleScroll);
             observer.disconnect();
         };
     });
@@ -74,12 +68,32 @@
                     </a>
                 {/each}
                 
-                <div class="w-px h-4 bg-black/10 dark:white/10 mx-2"></div>
+                <div class="w-px h-4 bg-black/10 dark:bg-white/10 mx-2"></div>
                 <ThemeToggle />
+
+                <!-- Switch FR / EN -->
+                <button
+                    on:click={toggleLang}
+                    class="ml-2 flex items-center gap-1 px-2 py-1 rounded-full border border-gray-200 dark:border-gray-700 text-[11px] font-semibold tracking-wider transition-colors hover:border-black dark:hover:border-white"
+                    aria-label="Changer de langue"
+                >
+                    <span class={$lang === "fr" ? "text-black dark:text-white" : "text-gray-400"}>FR</span>
+                    <span class="text-gray-300 dark:text-gray-600">/</span>
+                    <span class={$lang === "en" ? "text-black dark:text-white" : "text-gray-400"}>EN</span>
+                </button>
             </nav>
 
             <!-- Mobile Actions -->
-            <div class="flex md:hidden items-center gap-4">
+            <div class="flex md:hidden items-center gap-3">
+                <button
+                    on:click={toggleLang}
+                    class="px-2 py-1 rounded-full border border-gray-200 dark:border-gray-700 text-[11px] font-semibold"
+                    aria-label="Changer de langue"
+                >
+                    <span class={$lang === "fr" ? "text-black dark:text-white" : "text-gray-400"}>FR</span>
+                    <span class="text-gray-300 dark:text-gray-600">/</span>
+                    <span class={$lang === "en" ? "text-black dark:text-white" : "text-gray-400"}>EN</span>
+                </button>
                 <ThemeToggle />
                 <button 
                     on:click={toggleMenu}
