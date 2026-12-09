@@ -244,6 +244,84 @@ export const translations = {
                     ]
                 }
             }
+        },
+        projects: {
+            eyebrow: "Portfolio",
+            titleLine1: "Selected",
+            titleLine2: "Works",
+            seeAll: "Voir tous les projets",
+            filters: {
+                all: "Tous",
+                freelance: "Freelance",
+                personal: "Perso"
+            },
+            status: {
+                online: "En ligne",
+                inProgress: "En cours"
+            },
+            typeBadges: {
+                personal: "Perso",
+                freelance: "Freelance"
+            },
+            detailsCta: "Détails",
+            liveCta: "Live",
+            empty: "Aucun projet ne correspond à ce filtre.",
+            emptyCta: "Voir tous les projets",
+            modal: {
+                overview: "// Aperçu",
+                features: "// Fonctionnalités",
+                visitSite: "Visiter le site",
+                github: "Lien",
+                close: "Fermer"
+            },
+            items: {
+                kleoquote: {
+                    type: "Projet personnel",
+                    description: "Application web de création de devis et de factures professionnels avec aperçu en temps réel, calculs automatiques et export PDF.",
+                    details: "KleoQuote est une application web développée avec Nuxt 4 permettant de créer, modifier et gérer des devis et des factures professionnels. Elle propose un éditeur de documents avec gestion des lignes de prestation, calcul automatique des montants, des remises, des taxes et des acomptes, ainsi qu'un aperçu en temps réel. L'application intègre également la personnalisation des informations de l'entreprise, l'export PDF au format A4 et un système d'historique avec sauvegarde locale des documents et des paramètres.",
+                    functionalities: [
+                        "Création et modification de devis et de factures",
+                        "Gestion des lignes de prestations avec réorganisation par glisser-déposer",
+                        "Calcul automatique des sous-totaux, remises, taxes et acomptes",
+                        "Prise en charge de six devises",
+                        "Aperçu des documents en temps réel",
+                        "Export PDF au format A4",
+                        "Personnalisation des informations de l'entreprise, du logo et du cachet",
+                        "Historique des documents avec sauvegarde, ouverture, duplication et suppression",
+                        "Persistance locale des documents et des paramètres"
+                    ]
+                },
+                cvita: {
+                    type: "Projet personnel",
+                    description: "Créateur de CV gratuit, ATS-friendly et sans inscription, permettant de concevoir, personnaliser et exporter son CV directement depuis le navigateur.",
+                    details: "CVita est une application web de création de CV conçue pour permettre aux utilisateurs de créer gratuitement un CV professionnel sans inscription. Les données sont stockées localement dans le navigateur afin de préserver la simplicité et la confidentialité du parcours utilisateur. L'application propose plusieurs templates, un éditeur de CV, un aperçu en temps réel, un score ATS, l'export PDF au format A4 ainsi que l'import et l'export des données au format JSON. L'interface est développée avec SvelteKit, Svelte, Tailwind CSS et TypeScript.",
+                    functionalities: [
+                        "Création de CV sans inscription",
+                        "Plusieurs templates professionnels",
+                        "Score ATS en temps réel",
+                        "Prévisualisation du CV en temps réel",
+                        "Export PDF au format A4",
+                        "Import et export des données en JSON",
+                        "Sauvegarde locale avec LocalStorage",
+                        "Application installable en PWA"
+                    ]
+                },
+                sekora: {
+                    type: "Projet personnel",
+                    description: "Plateforme de gestion scolaire qui facilite le suivi des élèves, l'organisation des cours et la gestion des établissements, avec une carte interactive pour localiser les écoles.",
+                    details: "SekOra est une plateforme conçue pour simplifier la gestion des établissements scolaires et faciliter le suivi de la vie scolaire. Elle permet de centraliser les informations des élèves, des professeurs et des parents, tout en facilitant l'organisation des cours et des évaluations. Grâce à sa carte interactive, les utilisateurs peuvent également découvrir et localiser les établissements scolaires. La plateforme propose ainsi un espace numérique destiné à mieux organiser les informations et à faciliter les échanges entre les différents acteurs de la communauté éducative.",
+                    functionalities: [
+                        "Gestion des établissements scolaires",
+                        "Suivi des élèves, des professeurs et des parents",
+                        "Organisation des cours et des évaluations",
+                        "Carte interactive pour localiser les établissements scolaires",
+                        "Affichage des établissements sur une carte",
+                        "Recherche et découverte des établissements scolaires",
+                        "Accès adapté aux différents profils d'utilisateurs",
+                        "Gestion sécurisée des comptes et des accès"
+                    ]
+                }
+            }
         }
     },
     en: {
@@ -488,6 +566,84 @@ export const translations = {
                     description: [
                         "Designing and developing custom web applications and websites for various clients.",
                         "Front-end and back-end development, interface integration and project deployment."
+                    ]
+                }
+            }
+        },
+        projects: {
+            eyebrow: "Portfolio",
+            titleLine1: "Selected",
+            titleLine2: "Works",
+            seeAll: "View all projects",
+            filters: {
+                all: "All",
+                freelance: "Freelance",
+                personal: "Personal"
+            },
+            status: {
+                online: "Live",
+                inProgress: "In progress"
+            },
+            typeBadges: {
+                personal: "Personal",
+                freelance: "Freelance"
+            },
+            detailsCta: "Details",
+            liveCta: "Live",
+            empty: "No project matches this filter.",
+            emptyCta: "View all projects",
+            modal: {
+                overview: "// Overview",
+                features: "// Features",
+                visitSite: "Visit site",
+                github: "Link",
+                close: "Close"
+            },
+            items: {
+                kleoquote: {
+                    type: "Personal project",
+                    description: "Web app for creating professional quotes and invoices with real-time preview, automatic calculations and PDF export.",
+                    details: "KleoQuote is a web application built with Nuxt 4 for creating, editing and managing professional quotes and invoices. It provides a document editor with line-item management, automatic calculation of totals, discounts, taxes and deposits, plus a real-time preview. The app also includes company information customization, A4-format PDF export, and a history system with local storage for documents and settings.",
+                    functionalities: [
+                        "Create and edit quotes and invoices",
+                        "Manage line items with drag-and-drop reordering",
+                        "Automatic calculation of subtotals, discounts, taxes and deposits",
+                        "Support for six currencies",
+                        "Real-time document preview",
+                        "A4-format PDF export",
+                        "Customization of company info, logo and stamp",
+                        "Document history with save, open, duplicate and delete",
+                        "Local persistence of documents and settings"
+                    ]
+                },
+                cvita: {
+                    type: "Personal project",
+                    description: "Free, ATS-friendly resume builder with no sign-up, letting users design, customize and export their resume directly from the browser.",
+                    details: "CVita is a web app for creating resumes, designed to let users build a professional resume for free without signing up. Data is stored locally in the browser to keep the user journey simple and private. The app offers multiple templates, a resume editor, real-time preview, an ATS score, A4-format PDF export, and JSON import/export. The interface is built with SvelteKit, Svelte, Tailwind CSS and TypeScript.",
+                    functionalities: [
+                        "Resume creation without sign-up",
+                        "Multiple professional templates",
+                        "Real-time ATS score",
+                        "Real-time resume preview",
+                        "A4-format PDF export",
+                        "JSON data import and export",
+                        "Local save via LocalStorage",
+                        "Installable PWA"
+                    ]
+                },
+                sekora: {
+                    type: "Personal project",
+                    description: "School management platform that simplifies student tracking, course organization and institution management, with an interactive map to locate schools.",
+                    details: "SekOra is a platform designed to simplify school management and facilitate tracking of school life. It centralizes information about students, teachers and parents while making it easier to organize courses and evaluations. Thanks to its interactive map, users can also discover and locate schools. The platform thus offers a digital space to better organize information and facilitate exchanges between the different actors of the educational community.",
+                    functionalities: [
+                        "School management",
+                        "Tracking of students, teachers and parents",
+                        "Course and evaluation organization",
+                        "Interactive map to locate schools",
+                        "Display schools on a map",
+                        "Search and discover schools",
+                        "Access tailored to different user profiles",
+                        "Secure account and access management"
                     ]
                 }
             }
