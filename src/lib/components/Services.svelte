@@ -1,6 +1,7 @@
 <script>
 	import Icon from "@iconify/svelte";
 	import { onMount } from "svelte";
+	import { t } from "$lib/i18n/store.js";
 
 	let mobile = false;
 
@@ -12,43 +13,16 @@
 		return () => mql.removeEventListener("change", handler);
 	});
 
-	const services = [
-		{ 
-			icon: "ph:browser-bold", 
-			title: "Site Vitrine", 
-			description: "Architectures numériques minimalistes axées sur l'impact visuel et la clarté.", 
-			features: ["Design Intemporel", "SEO Technique", "Performance"]
-		},
-		{ 
-			icon: "ph:cpu-bold", 
-			title: "Application Web", 
-			description: "Solutions SaaS sur mesure alliant robustesse et fluidité front-end.", 
-			features: ["Logiciel évolutif", "Sécurité", "Interface Intuitive"]
-		},
-		{ 
-			icon: "ph:shopping-bag-bold", 
-			title: "E-commerce", 
-			description: "Expériences d'achat immersives conçues pour maximiser la conversion.", 
-			features: ["Stripe Ready", "Gestion Stocks", "Mobile First"]
-		},
-		{ 
-			icon: "ph:intersect-bold", 
-			title: "Automatisation", 
-			description: "Synchronisation de vos flux de travail pour libérer votre potentiel.", 
-			features: ["Webhooks / APIs", "Workflows", "Productivité"]
-		},
-		{ 
-			icon: "ph:framer-logo-bold", 
-			title: "UI/UX Design", 
-			description: "Direction artistique pointue et prototypage haute fidélité.", 
-			features: ["Design System", "Accessibilité", "Identité Visuelle"]
-		},
-		{ 
-			icon: "ph:hard-drives-bold", 
-			title: "Maintenance", 
-			description: "Surveillance proactive et optimisation continue de vos actifs.", 
-			features: ["Garantie uptime", "Backups", "Support Prioritaire"]
-		},
+	$: servicesT = $t.services;
+
+	// Données structurelles (icônes + clé i18n), contenu fusionné avec les traductions
+	$: services = [
+		{ key: "showcase",    icon: "ph:browser-bold",        ...servicesT.items.showcase },
+		{ key: "webapp",      icon: "ph:cpu-bold",            ...servicesT.items.webapp },
+		{ key: "ecommerce",   icon: "ph:shopping-bag-bold",   ...servicesT.items.ecommerce },
+		{ key: "automation",  icon: "ph:intersect-bold",      ...servicesT.items.automation },
+		{ key: "uiux",        icon: "ph:framer-logo-bold",    ...servicesT.items.uiux },
+		{ key: "maintenance", icon: "ph:hard-drives-bold",    ...servicesT.items.maintenance }
 	];
 </script>
 
@@ -57,14 +31,14 @@
 		<!-- Header -->
 		<div class="flex flex-col md:flex-row md:items-end justify-between mb-12 md:mb-20 border-b border-black/50 dark:border-white/50 pb-8 md:pb-12">
 			<div class="max-w-3xl">
-				<h2 class="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] md:tracking-[0.4em] text-gray-900 dark:text-white mb-4 md:mb-6">Expertises</h2>
+				<h2 class="text-[10px] md:text-xs font-bold uppercase tracking-[0.3em] md:tracking-[0.4em] text-gray-900 dark:text-white mb-4 md:mb-6">{servicesT.eyebrow}</h2>
 				<h3 class="text-4xl md:text-6xl lg:text-9xl font-black text-black dark:text-white tracking-tighter leading-[0.9] md:leading-[0.85]">
-					MES <br/> <span class="text-gray-900 dark:text-gray-200 italic font-thin">SERVICES</span>
+					{servicesT.titleLine1} <br/> <span class="text-gray-900 dark:text-gray-200 italic font-thin">{servicesT.titleLine2}</span>
 				</h3>
 			</div>
 			<div class="mt-4 md:mt-0">
 				<p class="text-xs text-black dark:text-gray-400 max-w-xs leading-tight">
-					Solutions digitales haut de gamme alliant performance et minimalisme.
+					{servicesT.intro}
 				</p>
 			</div>
 		</div>
@@ -72,7 +46,7 @@
 		<!-- Version MOBILE : cartes empilées, contenu entièrement visible -->
 		{#if mobile}
 			<ul class="flex flex-col gap-6">
-				{#each services as service, i}
+				{#each services as service, i (service.key)}
 					<li class="border-b border-black/20 dark:border-white/30 py-4 bg-white/50 dark:bg-black/50">
 						<div class="flex items-center gap-3 mb-3">
 							<Icon icon={service.icon} class="text-2xl text-black dark:text-white" />
@@ -93,7 +67,7 @@
 		<!-- Version DESKTOP : marquee au hover -->
 		{:else}
 			<ul class="flex flex-col">
-				{#each services as service, i}
+				{#each services as service, i (service.key)}
 					<li 
 						class="group grid grid-cols-[2.5rem_1fr] items-center border-b border-black/20 dark:border-white/30 py-8 
 						       transition-colors duration-300 hover:bg-black dark:hover:bg-white

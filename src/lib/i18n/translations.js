@@ -73,6 +73,44 @@ export const translations = {
                     description: "Expertise technique continue"
                 }
             }
+        },
+        services: {
+            eyebrow: "Expertises",
+            titleLine1: "MES",
+            titleLine2: "SERVICES",
+            intro: "Solutions digitales haut de gamme alliant performance et minimalisme.",
+            items: {
+                showcase: {
+                    title: "Site Vitrine",
+                    description: "Architectures numériques minimalistes axées sur l'impact visuel et la clarté.",
+                    features: ["Design Intemporel", "SEO Technique", "Performance"]
+                },
+                webapp: {
+                    title: "Application Web",
+                    description: "Solutions SaaS sur mesure alliant robustesse et fluidité front-end.",
+                    features: ["Logiciel évolutif", "Sécurité", "Interface Intuitive"]
+                },
+                ecommerce: {
+                    title: "E-commerce",
+                    description: "Expériences d'achat immersives conçues pour maximiser la conversion.",
+                    features: ["Stripe Ready", "Gestion Stocks", "Mobile First"]
+                },
+                automation: {
+                    title: "Automatisation",
+                    description: "Synchronisation de vos flux de travail pour libérer votre potentiel.",
+                    features: ["Webhooks / APIs", "Workflows", "Productivité"]
+                },
+                uiux: {
+                    title: "UI/UX Design",
+                    description: "Direction artistique pointue et prototypage haute fidélité.",
+                    features: ["Design System", "Accessibilité", "Identité Visuelle"]
+                },
+                maintenance: {
+                    title: "Maintenance",
+                    description: "Surveillance proactive et optimisation continue de vos actifs.",
+                    features: ["Garantie uptime", "Backups", "Support Prioritaire"]
+                }
+            }
         }
     },
     en: {
@@ -147,6 +185,44 @@ export const translations = {
                     label: "Years of experience",
                     suffix: " yrs",
                     description: "Continuous technical expertise"
+                }
+            }
+        },
+        services: {
+            eyebrow: "Expertise",
+            titleLine1: "MY",
+            titleLine2: "SERVICES",
+            intro: "Premium digital solutions combining performance and minimalism.",
+            items: {
+                showcase: {
+                    title: "Showcase Website",
+                    description: "Minimalist digital architectures focused on visual impact and clarity.",
+                    features: ["Timeless Design", "Technical SEO", "Performance"]
+                },
+                webapp: {
+                    title: "Web Application",
+                    description: "Custom SaaS solutions combining robustness and front-end fluidity.",
+                    features: ["Scalable Software", "Security", "Intuitive Interface"]
+                },
+                ecommerce: {
+                    title: "E-commerce",
+                    description: "Immersive shopping experiences designed to maximize conversion.",
+                    features: ["Stripe Ready", "Stock Management", "Mobile First"]
+                },
+                automation: {
+                    title: "Automation",
+                    description: "Synchronizing your workflows to unlock your full potential.",
+                    features: ["Webhooks / APIs", "Workflows", "Productivity"]
+                },
+                uiux: {
+                    title: "UI/UX Design",
+                    description: "Sharp art direction and high-fidelity prototyping.",
+                    features: ["Design System", "Accessibility", "Visual Identity"]
+                },
+                maintenance: {
+                    title: "Maintenance",
+                    description: "Proactive monitoring and continuous optimization of your assets.",
+                    features: ["Uptime Guarantee", "Backups", "Priority Support"]
                 }
             }
         }
