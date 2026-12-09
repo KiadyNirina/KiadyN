@@ -1,6 +1,9 @@
 <script>
   import { fly } from "svelte/transition";
   import Icon from "@iconify/svelte";
+  import { t } from "$lib/i18n/store.js";
+
+  $: cta = $t.cta;
 
   const scrollToContact = () => {
     const contactSection = document.getElementById("contact");
@@ -18,7 +21,7 @@
       <!-- Label minimaliste -->
       <div class="flex items-center gap-4 mb-12">
         <div class="h-px w-8 bg-black dark:bg-white"></div>
-        <span class="text-[10px] font-black uppercase tracking-[0.4em] text-gray-800 dark:text-gray-200">Phase Finale</span>
+        <span class="text-[10px] font-black uppercase tracking-[0.4em] text-gray-800 dark:text-gray-200">{cta.phaseLabel}</span>
         <div class="h-px w-8 bg-black dark:bg-white"></div>
       </div>
 
@@ -27,7 +30,7 @@
         class="text-5xl md:text-8xl font-black text-black dark:text-white tracking-tighter leading-none uppercase mb-12 max-w-4xl"
         in:fly={{ y: 50, duration: 1000 }}
       >
-        Prêt à <span class="text-gray-400 dark:text-gray-600">matérialiser</span> vos idées ?
+        {cta.titleBefore} <span class="text-gray-400 dark:text-gray-600">{cta.titleHighlight}</span> {cta.titleAfter}
       </h2>
 
       <!-- Description type éditorial -->
@@ -35,7 +38,7 @@
         class="text-xs font-mono text-black dark:text-white max-w-xl mb-16 leading-relaxed"
         in:fly={{ y: 30, duration: 1000, delay: 200 }}
       >
-        Discutons de vos objectifs et transformons-les en une infrastructure digitale solide, évolutive et esthétique.
+        {cta.description}
       </p>
 
       <!-- Bouton CTA Signature -->
@@ -47,7 +50,7 @@
         <div class="absolute inset-0 w-1/2 h-full bg-white/20 -skew-x-[30deg] -translate-x-full group-hover:translate-x-[250%] transition-transform duration-700 ease-in-out"></div>
         
         <span class="relative z-10 flex items-center gap-4 text-xs font-black uppercase tracking-[0.2em]">
-          Démarrer la collaboration
+          {cta.button}
           <Icon icon="ph:arrow-right-thin" class="w-6 h-6 group-hover:translate-x-2 transition-transform" />
         </span>
       </button>

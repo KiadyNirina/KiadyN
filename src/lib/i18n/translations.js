@@ -370,6 +370,14 @@ export const translations = {
                     ]
                 }
             }
+        },
+        cta: {
+            phaseLabel: "Phase Finale",
+            titleBefore: "Prêt à",
+            titleHighlight: "matérialiser",
+            titleAfter: "vos idées ?",
+            description: "Discutons de vos objectifs et transformons-les en une infrastructure digitale solide, évolutive et esthétique.",
+            button: "Démarrer la collaboration"
         }
     },
     en: {
@@ -743,6 +751,14 @@ export const translations = {
                     ]
                 }
             }
+        },
+        cta: {
+            phaseLabel: "Final Phase",
+            titleBefore: "Ready to",
+            titleHighlight: "bring",
+            titleAfter: "your ideas to life?",
+            description: "Let's discuss your goals and turn them into a solid, scalable and aesthetic digital infrastructure.",
+            button: "Start collaboration"
         }
     }
 };
