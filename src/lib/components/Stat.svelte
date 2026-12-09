@@ -2,29 +2,28 @@
   import { onMount } from 'svelte';
   import { fly } from 'svelte/transition';
   import Icon from '@iconify/svelte';
+  import { t } from "$lib/i18n/store.js";
 
-  // Données des statistiques
-  const stats = [
-    { 
-      label: "Projets livrés", 
-      value: "10", 
-      suffix: "+", 
+  $: statsT = $t.stats;
+
+  $: stats = [
+    {
+      key: "projects",
+      value: "10",
       icon: "ph:check-circle-thin",
-      description: "Solutions déployées avec succès"
+      ...statsT.items.projects
     },
-    { 
-      label: "Clients satisfaits", 
-      value: "100", 
-      suffix: "%", 
+    {
+      key: "clients",
+      value: "100",
       icon: "ph:smiley-thin",
-      description: "Engagement et qualité garantis"
+      ...statsT.items.clients
     },
-    { 
-      label: "Années d'expérience", 
-      value: "3", 
-      suffix: " ans", 
+    {
+      key: "experience",
+      value: "3",
       icon: "ph:clock-thin",
-      description: "Expertise technique continue"
+      ...statsT.items.experience
     }
   ];
 
@@ -38,12 +37,12 @@
   <div class="max-w-7xl mx-auto px-6">
     <!-- En-tête de section discret -->
     <div class="flex items-center gap-4 mb-16 opacity-50">
-      <span class="text-[10px] font-black uppercase tracking-[0.4em] text-black dark:text-white">Performance Metrics</span>
+      <span class="text-[10px] font-black uppercase tracking-[0.4em] text-black dark:text-white">{statsT.sectionLabel}</span>
       <div class="h-px flex-1 bg-black dark:bg-white"></div>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0">
-      {#each stats as stat, i}
+      {#each stats as stat, i (stat.key)}
         <div 
           class="relative flex flex-col items-center md:items-start md:px-12 {i !== stats.length - 1 ? 'md:border-r border-black/5 dark:border-white/5' : ''}"
           in:fly={{ y: 30, duration: 800, delay: i * 200 }}

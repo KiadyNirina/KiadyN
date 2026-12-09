@@ -53,6 +53,26 @@ export const translations = {
                 button: "Démarrer un projet",
                 marquee: "COLLABORONS • COLLABORONS • "
             }
+        },
+        stats: {
+            sectionLabel: "Performance Metrics",
+            items: {
+                projects: {
+                    label: "Projets livrés",
+                    suffix: "+",
+                    description: "Solutions déployées avec succès"
+                },
+                clients: {
+                    label: "Clients satisfaits",
+                    suffix: "%",
+                    description: "Engagement et qualité garantis"
+                },
+                experience: {
+                    label: "Années d'expérience",
+                    suffix: " ans",
+                    description: "Expertise technique continue"
+                }
+            }
         }
     },
     en: {
@@ -108,6 +128,26 @@ export const translations = {
                 titleLine2: "architecture?",
                 button: "Start a project",
                 marquee: "LET'S COLLABORATE • LET'S COLLABORATE • "
+            }
+        },
+        stats: {
+            sectionLabel: "Performance Metrics",
+            items: {
+                projects: {
+                    label: "Projects delivered",
+                    suffix: "+",
+                    description: "Successfully deployed solutions"
+                },
+                clients: {
+                    label: "Happy clients",
+                    suffix: "%",
+                    description: "Commitment and quality guaranteed"
+                },
+                experience: {
+                    label: "Years of experience",
+                    suffix: " yrs",
+                    description: "Continuous technical expertise"
+                }
             }
         }
     }
