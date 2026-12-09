@@ -2,6 +2,7 @@
     import '../app.css';
 	import { PUBLIC_SITE_URL } from '$env/static/public';
     import '$lib/posthog';
+    import Seo from "$lib/components/Seo.svelte";
     import Header from '$lib/components/Header.svelte';
     import Footer from '$lib/components/Footer.svelte';
     import Chat from '$lib/components/Chat.svelte';
@@ -54,6 +55,7 @@
 </svelte:head>
 
 <div class="min-h-screen transition-colors duration-300 animate-fade-in-content">
+<Seo />
     <Header />
 
     <Chat />
