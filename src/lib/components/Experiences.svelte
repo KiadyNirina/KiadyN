@@ -1,130 +1,129 @@
 <script>
     import Icon from "@iconify/svelte";
+    import { t, lang } from "$lib/i18n/store.js";
 
-    const experiences = [
-      {
-        period:"Nov. 2025 - Présent",
-        position:"Fondateur & Lead Developer",
-        company:"Kleonix",
-        type:"Entrepreneuriat",
-        workSchedule:"Variable",
-        localisation:"Antananarivo, MG",
-        type_work:"Hybride",
-        description:[
-            "Direction d’une équipe et pilotage de projets web.",
-            "Développement de solutions Full-Stack : sites web, e-commerce et SaaS.",
-            "Coordination technique, gestion de projet et relation client."
-        ],
-        technologies:["SvelteKit","Vue.js","Nuxt","Laravel","Symfony","Django","WordPress","Docker","Git"]
+    $: expT = $t.experiences;
+
+    // Structure : clé i18n + données non traduisibles (img, technologies)
+    const experiencesMeta = [
+        {
+            key: "kleonix",
+            technologies: ["SvelteKit", "Vue.js", "Nuxt", "Laravel", "Symfony", "Django", "WordPress", "Docker", "Git"]
         },
-      {
-        period: "Mars 2025 - Présent",
-        position: "Développeur Magento",
-        company: "Atout Service Mada",
-        type: "CDI",
-        workSchedule: "Temps plein",
-        img: "atout.png",
-        localisation: "Ambohimiandra, Antananarivo, MG",
-        type_work: "Présentiel",
-        description: [
-            "Développement et personnalisation de fonctionnalités e-commerce sur Magento 2.",
-            "Intégration de maquettes, gestion du catalogue, panier, commandes, modes de livraison et moyens de paiement.",
-            "Maintenance corrective, optimisation des performances et déploiement des applications via SSH."
-        ],
-        technologies: ["PHP", "Magento 2", "MySQL", "Elasticsearch", "Alpine.js", "Tailwind CSS", "Docker", "Git", "GitLab", "SSH"]
-      },
-      {
-        period: "Nov. 2024 - Fév. 2025",
-        position: "Stagiaire Développeur PHP",
-        company: "Atout Service Mada",
-        type: "Stage",
-        workSchedule: "Temps plein",
-        img: "atout.png",
-        localisation: "Ambohimiandra, Antananarivo, MG",
-        type_work: "Présentiel",
-        description: [
-            "Développement d'une application de gestion de stock avec CodeIgniter.",
-            "Implémentation de la gestion des produits, des niveaux de stock et des mouvements d'entrée/sortie.",
-            "Maintenance corrective, optimisation des requêtes et intégration des interfaces front-end.",
-            "Participation au développement et à la maintenance d'une plateforme e-commerce Magento 2."
-        ],
-        technologies: ["PHP", "CodeIgniter", "Magento 2", "MySQL", "WordPress", "HTML", "CSS", "Git"]
-      },
-      {
-        period: "2024 - Présent",
-        position: "Freelance Développeur Web",
-        company: "Divers Clients",
-        type: "Freelance",
-        workSchedule: "Variable",
-        localisation: "Divers Lieux",
-        type_work: "Télétravail",
-        description: [
-            "Conception et développement d'applications web et de sites sur mesure pour différents clients.",
-            "Développement front-end et back-end, intégration d'interfaces et déploiement des projets."
-        ],
-        technologies: ["SvelteKit", "Vue.js", "Nuxt", "Laravel", "Django", "WordPress"]
-      }
+        {
+            key: "atoutDev",
+            img: "atout.png",
+            technologies: ["PHP", "Magento 2", "MySQL", "Elasticsearch", "Alpine.js", "Tailwind CSS", "Docker", "Git", "GitLab", "SSH"]
+        },
+        {
+            key: "atoutIntern",
+            img: "atout.png",
+            technologies: ["PHP", "CodeIgniter", "Magento 2", "MySQL", "WordPress", "HTML", "CSS", "Git"]
+        },
+        {
+            key: "freelance",
+            technologies: ["SvelteKit", "Vue.js", "Nuxt", "Laravel", "Django", "WordPress"]
+        }
     ];
 
-    function calculateDuration(period) {
-        if (period.includes("Présent")) {
-            const startDateStr = period.split(" - ")[0];
-            const startDate = parseDate(startDateStr);
-            const currentDate = new Date();
-            return getDuration(startDate, currentDate);
-        } else if (period.includes(" - ")) {
-            const [startStr, endStr] = period.split(" - ");
-            const startDate = parseDate(startStr);
-            const endDate = parseDate(endStr);
-            return getDuration(startDate, endDate);
-        }
-        return "Durée non spécifiée";
-    }
+    // Fusion données structurelles + traductions, réactive au changement de langue
+    $: experiences = experiencesMeta.map((meta) => ({
+        ...meta,
+        ...expT.items[meta.key]
+    }));
 
-    function parseDate(dateStr) {
-        if (/^\d{4}$/.test(dateStr)) {
-            return new Date(parseInt(dateStr), 0, 1);
-        }
-        
-        const months = {
+    // Dictionnaire de mois par langue
+    const monthsByLang = {
+        fr: {
             "Jan.": 0, "Janv.": 0,
-            "Fév.": 1, "Fev.": 1, "Févr.": 1,
-            "Mars": 2,
-            "Avr.": 3, "Avril": 3,
-            "Mai": 4,
-            "Juin": 5,
-            "Juil.": 6, "Juillet": 6,
-            "Août": 7, "Aout": 7,
+            "Fév.": 1, "Fev.": 1, "Févr.": 1, "Feb.": 1,
+            "Mars": 2, "Mar.": 2,
+            "Avr.": 3, "Avril": 3, "Apr.": 3,
+            "Mai": 4, "May": 4,
+            "Juin": 5, "Jun.": 5,
+            "Juil.": 6, "Juillet": 6, "Jul.": 6,
+            "Août": 7, "Aout": 7, "Aug.": 7,
             "Sept.": 8, "Sep.": 8,
             "Oct.": 9,
             "Nov.": 10,
             "Déc.": 11, "Dec.": 11
-        };
-        
-        const parts = dateStr.trim().split(" ");
-        if (parts.length === 2 && months[parts[0]] !== undefined) {
-            return new Date(parseInt(parts[1]), months[parts[0]], 1);
+        },
+        en: {
+            "Jan.": 0, "January": 0,
+            "Feb.": 1, "February": 1,
+            "Mar.": 2, "March": 2,
+            "Apr.": 3, "April": 3,
+            "May": 4,
+            "Jun.": 5, "June": 5,
+            "Jul.": 6, "July": 6,
+            "Aug.": 7, "August": 7,
+            "Sep.": 8, "Sept.": 8, "September": 8,
+            "Oct.": 9, "October": 9,
+            "Nov.": 10, "November": 10,
+            "Dec.": 11, "December": 11
         }
-        
+    };
+
+    // Marqueur de "présent" par langue
+    const presentMarkers = { fr: "Présent", en: "Present" };
+
+    function calculateDuration(period) {
+        const presentWord = presentMarkers[$lang] ?? "Present";
+        const monthsMap = monthsByLang[$lang] ?? monthsByLang.en;
+
+        if (period.includes(presentWord)) {
+            const startDateStr = period.split(" - ")[0];
+            const startDate = parseDate(startDateStr, monthsMap);
+            if (!startDate) return expT.duration.notSpecified;
+            return formatDuration(startDate, new Date());
+        } else if (period.includes(" - ")) {
+            const [startStr, endStr] = period.split(" - ");
+            const startDate = parseDate(startStr, monthsMap);
+            const endDate = parseDate(endStr, monthsMap);
+            if (!startDate || !endDate) return expT.duration.notSpecified;
+            return formatDuration(startDate, endDate);
+        }
+        return expT.duration.notSpecified;
+    }
+
+    function parseDate(dateStr, monthsMap) {
+        if (!dateStr) return null;
+        if (/^\d{4}$/.test(dateStr.trim())) {
+            return new Date(parseInt(dateStr), 0, 1);
+        }
+
+        const parts = dateStr.trim().split(" ");
+        if (parts.length === 2 && monthsMap[parts[0]] !== undefined) {
+            return new Date(parseInt(parts[1]), monthsMap[parts[0]], 1);
+        }
+
         console.warn(`Format de date non reconnu : "${dateStr}"`);
         return null;
     }
 
-    function getDuration(startDate, endDate) {
-        const diffInMonths = (endDate.getFullYear() - startDate.getFullYear()) * 12 + 
-                            (endDate.getMonth() - startDate.getMonth());
-        
+    function formatDuration(startDate, endDate) {
+        const diffInMonths =
+            (endDate.getFullYear() - startDate.getFullYear()) * 12 +
+            (endDate.getMonth() - startDate.getMonth());
+
+        const d = expT.duration;
+
         if (diffInMonths < 12) {
-            return `${diffInMonths} mois`;
-        } else {
-            const years = Math.floor(diffInMonths / 12);
-            const remainingMonths = diffInMonths % 12;
-            if (remainingMonths === 0) {
-                return `${years} an${years > 1 ? 's' : ''}`;
-            } else {
-                return `${years} an${years > 1 ? 's' : ''} ${remainingMonths} mois`;
-            }
+            return d.months.replace("{n}", diffInMonths);
         }
+
+        const years = Math.floor(diffInMonths / 12);
+        const remainingMonths = diffInMonths % 12;
+
+        if (remainingMonths === 0) {
+            return years > 1
+                ? d.years.replace("{n}", years)
+                : d.oneYear.replace("{n}", years);
+        }
+
+        return years > 1
+            ? d.yearsMonths.replace("{y}", years).replace("{m}", remainingMonths)
+            : d.yearMonths.replace("{y}", years).replace("{m}", remainingMonths);
     }
 </script>
 
@@ -134,22 +133,22 @@
         <!-- Header Brutaliste -->
         <div class="mb-24 border-b border-black dark:border-white pb-12 flex flex-col md:flex-row justify-between items-end gap-6">
             <div class="max-w-2xl">
-                <h2 class="text-xs font-black uppercase tracking-[0.5em] text-gray-900 dark:text-gray-400 mb-6">Parcours</h2>
+                <h2 class="text-xs font-black uppercase tracking-[0.5em] text-gray-900 dark:text-gray-400 mb-6">{expT.eyebrow}</h2>
                 <h3 class="text-4xl md:text-8xl sm:text-6xl font-black text-black dark:text-white tracking-tighter leading-none uppercase">
-                    Expériences
+                    {expT.title}
                 </h3>
             </div>
             <div class="text-right">
                 <p class="text-[10px] font-mono text-gray-800 dark:text-white uppercase tracking-widest leading-relaxed">
-                    Logiciels • Systèmes • Architecture <br/>
-                    Professional Timeline / 001
+                    {expT.headerNote} <br/>
+                    {expT.headerTimeline}
                 </p>
             </div>
         </div>
 
         <!-- Experience List -->
         <div class="space-y-0">
-            {#each experiences as exp, i}
+            {#each experiences as exp, i (exp.key)}
                 <div class="group relative grid md:grid-cols-12 border-b border-black/50 dark:border-white/50 hover:bg-black dark:hover:bg-white transition-colors duration-500 ease-expo">
                     
                     <!-- Time Column -->
@@ -184,7 +183,7 @@
                                     <Icon icon="ph:buildings-bold" /> {exp.company} — {exp.localisation}
                                 </p>
                                 <p class="text-[10px] font-bold uppercase tracking-widest text-gray-800 dark:text-gray-300 group-hover:text-gray-300 dark:group-hover:text-gray-800 mb-4 flex items-center gap-2">
-                                    <Icon icon="ph:clock-bold" /> {exp.workSchedule} — {exp.type_work}
+                                    <Icon icon="ph:clock-bold" /> {exp.workSchedule} — {exp.typeWork}
                                 </p>
                             </div>
                             <ul class="space-y-2">

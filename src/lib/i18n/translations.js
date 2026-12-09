@@ -157,6 +157,93 @@ export const translations = {
             skills: {
                 technicalSeo: "SEO Technique"
             }
+        },
+        experiences: {
+            eyebrow: "Parcours",
+            title: "Expériences",
+            headerNote: "Logiciels • Systèmes • Architecture",
+            headerTimeline: "Professional Timeline / 001",
+            duration: {
+                notSpecified: "Durée non spécifiée",
+                months: "{n} mois",
+                oneYear: "{n} an",
+                years: "{n} ans",
+                yearsMonths: "{y} ans {m} mois",
+                yearMonths: "{y} an {m} mois"
+            },
+            types: {
+                entrepreneurship: "Entrepreneuriat",
+                cdi: "CDI",
+                internship: "Stage",
+                freelance: "Freelance"
+            },
+            schedules: {
+                fullTime: "Temps plein",
+                variable: "Variable"
+            },
+            workModes: {
+                hybrid: "Hybride",
+                onSite: "Présentiel",
+                remote: "Télétravail"
+            },
+            items: {
+                kleonix: {
+                    period: "Nov. 2025 - Présent",
+                    position: "Fondateur & Lead Developer",
+                    company: "Kleonix",
+                    type: "Entrepreneuriat",
+                    workSchedule: "Variable",
+                    localisation: "Antananarivo, MG",
+                    typeWork: "Hybride",
+                    description: [
+                        "Direction d'une équipe et pilotage de projets web.",
+                        "Développement de solutions Full-Stack : sites web, e-commerce et SaaS.",
+                        "Coordination technique, gestion de projet et relation client."
+                    ]
+                },
+                atoutDev: {
+                    period: "Mars 2025 - Présent",
+                    position: "Développeur Magento",
+                    company: "Atout Service Mada",
+                    type: "CDI",
+                    workSchedule: "Temps plein",
+                    localisation: "Ambohimiandra, Antananarivo, MG",
+                    typeWork: "Présentiel",
+                    description: [
+                        "Développement et personnalisation de fonctionnalités e-commerce sur Magento 2.",
+                        "Intégration de maquettes, gestion du catalogue, panier, commandes, modes de livraison et moyens de paiement.",
+                        "Maintenance corrective, optimisation des performances et déploiement des applications via SSH."
+                    ]
+                },
+                atoutIntern: {
+                    period: "Nov. 2024 - Fév. 2025",
+                    position: "Stagiaire Développeur PHP",
+                    company: "Atout Service Mada",
+                    type: "Stage",
+                    workSchedule: "Temps plein",
+                    localisation: "Ambohimiandra, Antananarivo, MG",
+                    typeWork: "Présentiel",
+                    description: [
+                        "Développement d'une application de gestion de stock avec CodeIgniter.",
+                        "Implémentation de la gestion des produits, des niveaux de stock et des mouvements d'entrée/sortie.",
+                        "Maintenance corrective, optimisation des requêtes et intégration des interfaces front-end.",
+                        "Participation au développement et à la maintenance d'une plateforme e-commerce Magento 2."
+                    ]
+                },
+                freelance: {
+                    period: "2024 - Présent",
+                    position: "Freelance Développeur Web",
+                    company: "Divers Clients",
+                    type: "Freelance",
+                    workSchedule: "Variable",
+                    localisation: "Divers Lieux",
+                    typeWork: "Télétravail",
+                    description: [
+                        "Conception et développement d'applications web et de sites sur mesure pour différents clients.",
+                        "Développement front-end et back-end, intégration d'interfaces et déploiement des projets."
+                    ]
+                }
+            }
         }
     },
     en: {
@@ -316,6 +403,93 @@ export const translations = {
             },
             skills: {
                 technicalSeo: "Technical SEO"
+            }
+        },
+        experiences: {
+            eyebrow: "Journey",
+            title: "Experience",
+            headerNote: "Software • Systems • Architecture",
+            headerTimeline: "Professional Timeline / 001",
+            duration: {
+                notSpecified: "Duration not specified",
+                months: "{n} months",
+                oneYear: "{n} year",
+                years: "{n} years",
+                yearsMonths: "{y} years {m} months",
+                yearMonths: "{y} year {m} months"
+            },
+            types: {
+                entrepreneurship: "Entrepreneurship",
+                cdi: "Permanent",
+                internship: "Internship",
+                freelance: "Freelance"
+            },
+            schedules: {
+                fullTime: "Full-time",
+                variable: "Variable"
+            },
+            workModes: {
+                hybrid: "Hybrid",
+                onSite: "On-site",
+                remote: "Remote"
+            },
+            items: {
+                kleonix: {
+                    period: "Nov. 2025 - Present",
+                    position: "Founder & Lead Developer",
+                    company: "Kleonix",
+                    type: "Entrepreneurship",
+                    workSchedule: "Variable",
+                    localisation: "Antananarivo, MG",
+                    typeWork: "Hybrid",
+                    description: [
+                        "Leading a team and driving web projects.",
+                        "Building Full-Stack solutions: websites, e-commerce and SaaS.",
+                        "Technical coordination, project management and client relations."
+                    ]
+                },
+                atoutDev: {
+                    period: "Mar. 2025 - Present",
+                    position: "Magento Developer",
+                    company: "Atout Service Mada",
+                    type: "Permanent",
+                    workSchedule: "Full-time",
+                    localisation: "Ambohimiandra, Antananarivo, MG",
+                    typeWork: "On-site",
+                    description: [
+                        "Developing and customizing e-commerce features on Magento 2.",
+                        "Integrating mockups, managing catalog, cart, orders, shipping methods and payment gateways.",
+                        "Corrective maintenance, performance optimization and application deployment via SSH."
+                    ]
+                },
+                atoutIntern: {
+                    period: "Nov. 2024 - Feb. 2025",
+                    position: "PHP Developer Intern",
+                    company: "Atout Service Mada",
+                    type: "Internship",
+                    workSchedule: "Full-time",
+                    localisation: "Ambohimiandra, Antananarivo, MG",
+                    typeWork: "On-site",
+                    description: [
+                        "Building an inventory management application with CodeIgniter.",
+                        "Implementing product management, stock levels and in/out movements.",
+                        "Corrective maintenance, query optimization and front-end integration.",
+                        "Contributing to the development and maintenance of a Magento 2 e-commerce platform."
+                    ]
+                },
+                freelance: {
+                    period: "2024 - Present",
+                    position: "Freelance Web Developer",
+                    company: "Various Clients",
+                    type: "Freelance",
+                    workSchedule: "Variable",
+                    localisation: "Various locations",
+                    typeWork: "Remote",
+                    description: [
+                        "Designing and developing custom web applications and websites for various clients.",
+                        "Front-end and back-end development, interface integration and project deployment."
+                    ]
+                }
             }
         }
     }
