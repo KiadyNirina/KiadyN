@@ -378,6 +378,36 @@ export const translations = {
             titleAfter: "vos idées ?",
             description: "Discutons de vos objectifs et transformons-les en une infrastructure digitale solide, évolutive et esthétique.",
             button: "Démarrer la collaboration"
+        },
+        contact: {
+            eyebrow: "Contact",
+            titleLine1: "Get in",
+            titleLine2: "Touch",
+            availability: "Disponible pour freelance &",
+            availabilitySub: "opportunités Full-time",
+            channelsTitle: "Canaux directs",
+            emailLabel: "Email",
+            locationLabel: "Localisation",
+            location: "Antananarivo, Madagascar",
+            socialsTitle: "Réseaux Sociaux",
+            quote: "\"Ouvert à toute nouvelle collaboration, opportunité ou idée autour de la tech. Si vous pensez qu'on pourrait construire quelque chose ensemble, ma porte est ouverte.\"",
+            form: {
+                nameLabel: "01. Votre Nom",
+                namePlaceholder: "John Doe",
+                emailLabel: "02. Votre Email",
+                emailPlaceholder: "john@example.com",
+                subjectLabel: "03. Sujet du projet",
+                subjectPlaceholder: "Développement Web / Consultant...",
+                messageLabel: "04. Votre Message",
+                messagePlaceholder: "Dites-m'en plus sur vos besoins...",
+                submit: "Envoyer la demande",
+                loading: "Cryptage en cours...",
+                transactionId: "ID Transaction",
+                successDefault: "Message envoyé avec succès ✅",
+                invalidResponse: "Réponse invalide du serveur.",
+                sendError: "Une erreur est survenue lors de l'envoi.",
+                transmitError: "Échec de la transmission. Veuillez réessayer."
+            }
         }
     },
     en: {
@@ -759,6 +789,36 @@ export const translations = {
             titleAfter: "your ideas to life?",
             description: "Let's discuss your goals and turn them into a solid, scalable and aesthetic digital infrastructure.",
             button: "Start collaboration"
+        },
+        contact: {
+            eyebrow: "Contact",
+            titleLine1: "Get in",
+            titleLine2: "Touch",
+            availability: "Available for freelance &",
+            availabilitySub: "Full-time opportunities",
+            channelsTitle: "Direct channels",
+            emailLabel: "Email",
+            locationLabel: "Location",
+            location: "Antananarivo, Madagascar",
+            socialsTitle: "Social Networks",
+            quote: "\"Open to any new collaboration, opportunity or idea around tech. If you think we could build something together, my door is open.\"",
+            form: {
+                nameLabel: "01. Your Name",
+                namePlaceholder: "John Doe",
+                emailLabel: "02. Your Email",
+                emailPlaceholder: "john@example.com",
+                subjectLabel: "03. Project Subject",
+                subjectPlaceholder: "Web Development / Consulting...",
+                messageLabel: "04. Your Message",
+                messagePlaceholder: "Tell me more about your needs...",
+                submit: "Send request",
+                loading: "Encrypting...",
+                transactionId: "Transaction ID",
+                successDefault: "Message sent successfully ✅",
+                invalidResponse: "Invalid server response.",
+                sendError: "An error occurred while sending.",
+                transmitError: "Transmission failed. Please try again."
+            }
         }
     }
 };
